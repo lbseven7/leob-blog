@@ -1,16 +1,30 @@
 [
   {
-    "titulo": "Considerações sobre Daniel e Apocalipse",
-    "descricao": "Não conheço outro livro que possa tomar o lugar deste. - Ellen G White",
-    "categoria": "Profecia",
-    "arquivo": "daniel-e-apocalipse.pdf",
-    "capa": "daniel-e-apocalipse.png"
+    "titulo": "Tutorial de Pintura Hiper-Realista",
+    "categoria": "Tutoriais",
+    "descricao": "Aprenda as técnicas essenciais para criar pinturas com detalhes ultra-realistas.",
+    "capa": "loading.png",
+    "arquivo": "tutorial-hiper-realismo.pdf"
   },
   {
-    "titulo": "O Grande Conflito",
-    "descricao": "Desvenda a batalha entre Cristo e Satanás.",
-    "categoria": "Profecia",
-    "arquivo": "o-grande-conflito.pdf",
-    "capa": "ogc3.png"
+    "titulo": "Guia de Mistura de Cores",
+    "categoria": "Técnicas",
+    "descricao": "Domine a teoria das cores e crie paletas perfeitas para suas obras.",
+    "capa": "loading.png",
+    "arquivo": "guia-mistura-cores.pdf"
+  },
+  {
+    "titulo": "Dicas de Composição Visual",
+    "categoria": "Dicas",
+    "descricao": "Aprenda a posicionar elementos na tela para criar obras impactantes.",
+    "capa": "loading.png",
+    "arquivo": "composicao-visual.pdf"
+  },
+  {
+    "titulo": "Inspirações de Grandes Artistas",
+    "categoria": "Inspiração",
+    "descricao": "Analise obras de artistas consagrados e encontre novas ideias.",
+    "capa": "loading.png",
+    "arquivo": "inspiracoes-artistas.pdf"
   }
 ]

@@ -120,50 +120,22 @@
     </footer>
 
     <script>
-        const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxVuAC4UeWvSORncW4rj5bqquF2ySxMRzP3uwB5CCMIlCKp7yHrNJj3ARv7nrywy2e9/exec';
-
-        async function registrarDownload(livroId) {
-            const url = `${WEB_APP_URL}?action=contarDownload&id=${encodeURIComponent(livroId)}`;
-
-            // Usamos fetch com GET e keepalive para garantir que o Google receba o comando
-            fetch(url, {
-                method: 'GET',
-                mode: 'no-cors',
-                keepalive: true
-            });
-        }
-
         async function carregarLivros() {
             const container = document.getElementById('lista-livros');
             try {
-                const resposta = await fetch(`${WEB_APP_URL}?action=listarLivros`);
+                const resposta = await fetch('../pdfs/livros.json');
                 const livros = await resposta.json();
 
                 container.innerHTML = ''; 
 
                 livros.forEach((livro, index) => {
-                    // Função para remover acentos e caracteres especiais (Normalização total)
-                    const normalizar = (txt) => {
-                        return txt.toLowerCase()
-                            .normalize('NFD').replace(/[\u0300-\u036f]/g, "") // Remove acentos
-                            .trim()
-                            .replace(/\s+/g, '-') // Espaço por hífen
-                            .replace(/[^\w\-]+/g, ''); // Remove o resto (pontos, vírgulas, etc)
-                    };
-
-                    let arquivoLimpo = normalizar(livro.arquivo.replace(/\.pdf$/i, '')) + '.pdf';
-                    
-                    // Caminho absoluto para imagens com fallback webp
-                    let capaBase = livro.capa ? livro.capa.trim().replace(/\.(png|jpg|jpeg|webp)$/i, '') : 'ogc';
-                    let capaFinal = `../images/loading.png`;
-                    
                     const card = document.createElement('div');
                     card.className = `book-card bg-white rounded-2xl shadow-lg overflow-hidden transition-all duration-500 flex flex-col h-full animate-fade-in`;
                     card.style.animationDelay = `${index * 0.1}s`;
 
                     card.innerHTML = `
                         <div class="relative h-80 overflow-hidden bg-gray-900 group">
-                            <img src="${capaFinal}" 
+                            <img src="../images/loading.png" 
                                  class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" 
                                  alt="${livro.titulo}"
                                  onerror="this.src='../images/loading.png'">
@@ -173,9 +145,8 @@
                         <div class="p-6 flex flex-col flex-grow bg-white">
                             <h3 class="text-lg font-black mb-2 leading-tight uppercase italic tracking-tighter text-gray-900">${livro.titulo}</h3>
                             <p class="text-gray-500 text-xs mb-6 flex-grow leading-relaxed">${livro.descricao}</p>
-                            <a href="../pdfs/${arquivoLimpo}" 
+                            <a href="../pdfs/${livro.arquivo}" 
                                target="_blank"
-                               onclick="registrarDownload('${arquivoLimpo}')"
                                class="bg-black text-white text-center py-3 rounded-xl font-black uppercase tracking-widest hover:bg-orange-600 transition-all flex items-center justify-center gap-2 shadow-md">
                                 <i class="fas fa-file-pdf"></i> Baixar PDF
                             </a>
@@ -184,6 +155,7 @@
                     container.appendChild(card);
                 });
             } catch (erro) {
+                console.error(erro);
                 container.innerHTML = '<p class="col-span-full text-center text-red-500 font-bold">Erro ao carregar a biblioteca. Tente novamente mais tarde.</p>';
             }
         }
@@ -192,7 +164,7 @@
             const pix = "01642647527";
             navigator.clipboard.writeText(pix).then(() => {
                 const status = document.getElementById('pix-status');
-                status.innerText = "Chave Pix copiada! Deus te abençoe.";
+                status.innerText = "Chave Pix copiada! Obrigado por apoiar a arte!";
                 setTimeout(() => status.innerText = "", 4000);
             });
         }

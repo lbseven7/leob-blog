@@ -53,7 +53,7 @@ const htmlTemplate = (data, content, prevHref, nextHref, slug, relacionados) => 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
     <style type="text/css">
-        @theme {
+        :root {
             --color-orange-500: #f97316;
             --color-orange-600: #ea580c;
         }
@@ -102,9 +102,10 @@ const htmlTemplate = (data, content, prevHref, nextHref, slug, relacionados) => 
                 <nav id="main-nav" class="hidden md:block absolute left-0 right-0 top-full w-full bg-black/95 backdrop-blur-sm border-t border-white/10 p-6 md:static md:bg-transparent md:border-none md:p-0">
                     <ul class="flex flex-col space-y-4 md:flex-row md:space-y-0 md:space-x-6 items-start md:items-center">
                         <li><a href="../index.html" class="hover:text-orange-500 font-bold block w-full py-2">Início</a></li>
-                        <li><a href="../biblioteca.html" class="hover:text-orange-500 font-bold block w-full py-2">Biblioteca</a></li>
+                        <li><a href="../pages/biblioteca.html" class="hover:text-orange-500 font-bold block w-full py-2">Biblioteca</a></li>
                         <li><a href="../index.html#featured-articles" class="hover:text-orange-500 font-bold block w-full py-2">Artigos</a></li>
-                        <li><a href="../about.html" class="hover:text-orange-500 font-bold block w-full py-2">Sobre</a></li>
+                        <li><a href="../pages/about.html" class="hover:text-orange-500 font-bold block w-full py-2">Sobre</a></li>
+                        <li><a href="../pages/contact.html" class="hover:text-orange-500 font-bold block w-full py-2">Contato</a></li>
                     </ul>
                 </nav>
             </div>

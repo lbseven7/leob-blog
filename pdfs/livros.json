@@ -12,19 +12,5 @@
     "descricao": "Domine a teoria das cores e crie paletas perfeitas para suas obras.",
     "capa": "loading.png",
     "arquivo": "guia-mistura-cores.pdf"
-  },
-  {
-    "titulo": "Dicas de Composição Visual",
-    "categoria": "Dicas",
-    "descricao": "Aprenda a posicionar elementos na tela para criar obras impactantes.",
-    "capa": "loading.png",
-    "arquivo": "composicao-visual.pdf"
-  },
-  {
-    "titulo": "Inspirações de Grandes Artistas",
-    "categoria": "Inspiração",
-    "descricao": "Analise obras de artistas consagrados e encontre novas ideias.",
-    "capa": "loading.png",
-    "arquivo": "inspiracoes-artistas.pdf"
   }
 ]

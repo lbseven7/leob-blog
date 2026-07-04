@@ -1,9 +1,9 @@
 ---
 title: "Escrevendo..."
-date: "2026-03-06"
-image: "voto-jesuita.webp"
-category: "Profecia"
-signature: "Podemos chamar de humanos pessoas que fazer um tipo de juramento desses?"
+date: "2026-07-04"
+image: "loading.png"
+category: "Tutoriais"
+signature: "Arte é expressão. Continue criando!"
 ---
 
 ## Escrevendo...

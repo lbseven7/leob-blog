@@ -48,8 +48,8 @@ const htmlTemplate = (data, content, prevHref, nextHref, slug, relacionados) => 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="category" content="${data.category || 'Geral'}">
-    <title>${data.title} - Essencialista</title>
-    <link rel="icon" type="image/webp" href="../images/sem-bg-black.webp">
+    <title>${data.title} - Leo Barbosa Art Studio</title>
+    <link rel="icon" type="image/png" href="../images/loading.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
     <style type="text/css">
@@ -94,8 +94,8 @@ const htmlTemplate = (data, content, prevHref, nextHref, slug, relacionados) => 
     <header class="bg-black text-white p-6 shadow-md sticky top-0 z-50">
         <div class="container mx-auto flex justify-between items-center relative">
             <div class="flex items-center space-x-3">
-                <a href="../index.html"><img src="../images/sem-bg-black.webp" alt="Logo" class="h-10"></a>
-                <a href="../index.html"><h1 class="text-2xl font-bold">Essencialista</h1></a>
+                <a href="../index.html"><img src="../images/loading.png" alt="Leo Barbosa Art Studio Logo" class="h-10 rounded-full"></a>
+                <a href="../index.html"><h1 class="text-2xl font-bold">Leo Barbosa Art Studio</h1></a>
             </div>
             <div class="flex items-center gap-4">
                 <button id="mobileMenuBtn" class="md:hidden p-2 rounded bg-white/10 hover:bg-white/20 min-w-[44px]"><i class="fas fa-bars"></i></button>
@@ -177,8 +177,8 @@ const htmlTemplate = (data, content, prevHref, nextHref, slug, relacionados) => 
 
     <footer class="bg-black text-white p-10 mt-12">
         <div class="container mx-auto text-center">
-            <img src="../images/sem-bg-black.webp" alt="Essencialista Logo" class="h-12 mx-auto mb-4">
-            <p class="text-gray-400 text-sm">Essencialista &copy; 2026 - Fé e Ciência em Equilíbrio</p>
+            <img src="../images/loading.png" alt="Leo Barbosa Art Studio Logo" class="h-12 mx-auto mb-4 rounded-full">
+            <p class="text-gray-400 text-sm">Leo Barbosa Art Studio &copy; 2026 - Arte e Criatividade</p>
         </div>
     </footer>
     <script>

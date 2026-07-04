@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Escrevendo...</title>
+    <title>Biblioteca - Leo Barbosa Art Studio</title>
     <link rel="icon" type="image/png" href="../images/loading.png">
 
     <!-- Vercel Speed Insights -->
@@ -62,23 +62,31 @@
 
 <body class="bg-gray-100 text-gray-800 font-sans">
     <!-- Menu (Mantido) -->
-    <header class="bg-black text-white p-6 shadow-md sticky top-0 z-50">
-        <div class="container mx-auto flex justify-between items-center">
+    <header class="bg-black text-white p-6 shadow-md sticky top-0 z-50 transition-all">
+        <div class="container mx-auto flex items-center justify-between">
             <div class="flex items-center space-x-3">
-                <a href="../index.html"><img src="../images/loading.png" alt="Leo Barbosa Art Studio Logo" class="h-10 rounded-full"></a>
                 <a href="../index.html">
-                    <h1 class="text-2xl font-bold text-white">Leo Barbosa Art Studio</h1>
+                    <h1 class="text-2xl font-bold">Leo <span class="text-orange-500">Barbosa</span> Art Studio</h1>
                 </a>
             </div>
-            <nav>
-                <ul class="flex space-x-6">
-                    <li><a href="../index.html" class="hover:text-orange-500 font-bold">Início</a></li>
-                    <li><a href="biblioteca.html" class="text-orange-500 font-bold underline decoration-2 underline-offset-8">Biblioteca</a></li>
-                    <li><a href="../index.html#featured-articles" class="hover:text-orange-500 font-bold">Artigos</a></li>
-                    <li><a href="about.html" class="hover:text-orange-500 font-bold">Sobre</a></li>
-                    <li><a href="contact.html" class="hover:text-orange-500 font-bold">Contato</a></li>
-                </ul>
-            </nav>
+
+            <div class="flex items-center space-x-4">
+                <button id="mobileMenuBtn" aria-label="Abrir menu"
+                    class="md:hidden p-2 min-w-[44px] min-h-[44px] transition-transform active:scale-90">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+
+                <nav id="main-nav"
+                    class="hidden md:block absolute left-0 right-0 top-full w-full bg-black/95 backdrop-blur-sm border-t border-white/10 p-6 md:static md:bg-transparent md:border-none md:p-0">
+                    <ul class="flex flex-col space-y-4 md:flex-row md:space-y-0 md:space-x-6 items-start md:items-center">
+                        <li><a href="../index.html" class="hover:text-orange-500 font-bold block w-full py-2">Início</a></li>
+                        <li><a href="biblioteca.html" class="text-orange-500 font-bold underline decoration-2 underline-offset-8 block w-full py-2">Biblioteca</a></li>
+                        <li><a href="../index.html#featured-articles" class="hover:text-orange-500 font-bold block w-full py-2">Artigos</a></li>
+                        <li><a href="about.html" class="hover:text-orange-500 font-bold block w-full py-2">Sobre</a></li>
+                        <li><a href="contact.html" class="hover:text-orange-500 font-bold block w-full py-2">Contato</a></li>
+                    </ul>
+                </nav>
+            </div>
         </div>
     </header>
 

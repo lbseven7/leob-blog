@@ -4,7 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Escrevendo...</title>
+    <title>Leo Barbosa Art Studio</title>
+    <meta name="theme-color" content="#000000">
 
     <script>
         if (window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
@@ -18,6 +19,19 @@
 
     <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+    <style type="text/css">
+        :root {
+            --color-orange-500: #f97316;
+            --color-orange-600: #ea580c;
+        }
+    </style>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <style>
@@ -78,7 +92,7 @@
     <div class="max-w-4xl mx-auto p-4 md:p-8">
         <div class="flex items-center justify-between mb-8 bg-black text-white p-6 rounded-xl shadow-lg">
             <div>
-                <h1 class="text-2xl font-bold italic">Leo Barbosa Art Studio</h1>
+                <h1 class="text-2xl font-bold italic">Leo <span class="text-orange-500">Barbosa</span> Art Studio</h1>
                 <p id="adminStatus" class="text-gray-400 text-sm transition-all duration-500 flex items-center">
                     Painel Administrativo
                 </p>

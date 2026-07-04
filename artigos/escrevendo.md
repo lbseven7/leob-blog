@@ -1,7 +1,7 @@
 ---
 title: "Escrevendo..."
 date: "2026-07-04"
-image: "loading.png"
+image: "lambda.png"
 category: "Tutoriais"
 signature: "Arte é expressão. Continue criando!"
 ---

@@ -13,7 +13,13 @@
     <script defer src="/_vercel/speed-insights/script.js"></script>
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+    <style type="text/css">
+        :root {
+            --color-orange-500: #f97316;
+            --color-orange-600: #ea580c;
+        }
+    </style>
     <style>
         html {
             scroll-behavior: smooth;
@@ -24,31 +30,28 @@
 <body class="bg-gray-100 text-gray-800 font-sans pb-20">
 
     <!-- Header -->
-    <header class="bg-black text-white p-6 shadow-md">
-        <div class="container mx-auto flex items-center relative">
+    <header class="bg-black text-white p-6 shadow-md sticky top-0 z-50 transition-all">
+        <div class="container mx-auto flex items-center justify-between">
             <div class="flex items-center space-x-3">
                 <a href="../index.html">
-                    <img src="../images/logomarca/logo-black3-sbg.png" alt="Leo Barbosa Art Studio Logo" class="h-10 rounded-full">
-                </a>
-                <a href="../index.html">
-                    <h1 class="text-2xl font-bold">Leo Barbosa Art Studio</h1>
+                    <h1 class="text-2xl font-bold">Leo <span class="text-orange-500">Barbosa</span> Art Studio</h1>
                 </a>
             </div>
 
-            <div class="ml-auto flex items-center">
-                <button id="mobileMenuBtn" class="md:hidden p-2 rounded bg-white/10 hover:bg-white/20"
-                        aria-label="Abrir menu" aria-expanded="false">
-                    <i class="fas fa-bars"></i>
+            <div class="flex items-center space-x-4">
+                <button id="mobileMenuBtn" aria-label="Abrir menu"
+                    class="md:hidden p-2 min-w-[44px] min-h-[44px] transition-transform active:scale-90">
+                    <i class="fas fa-bars text-xl"></i>
                 </button>
 
                 <nav id="main-nav"
-                     class="hidden md:block absolute left-0 right-0 top-full w-full z-50 bg-black text-white p-4 shadow-lg max-h-[60vh] overflow-y-auto
-                            md:static md:bg-transparent md:p-0 md:shadow-none md:max-h-none md:overflow-visible">
-                    <ul class="flex flex-col space-y-3 md:flex md:flex-row md:space-y-0 md:space-x-6 md:justify-end">
-                        <li><a href="../index.html" class="hover:text-orange-500">Início</a></li>
-                        <li><a href="biblioteca.html" class="hover:text-orange-500">Biblioteca</a></li>
-                        <li><a href="../index.html#featured-articles" class="hover:text-orange-500">Artigos</a></li>
-                        <li><a href="about.html" class="hover:text-orange-500">Sobre</a></li>
+                    class="hidden md:block absolute left-0 right-0 top-full w-full bg-black/95 backdrop-blur-sm border-t border-white/10 p-6 md:static md:bg-transparent md:border-none md:p-0">
+                    <ul class="flex flex-col space-y-4 md:flex-row md:space-y-0 md:space-x-6 items-start md:items-center">
+                        <li><a href="../index.html" class="hover:text-orange-500 font-bold block w-full py-2">Início</a></li>
+                        <li><a href="biblioteca.html" class="hover:text-orange-500 font-bold block w-full py-2">Biblioteca</a></li>
+                        <li><a href="../index.html#featured-articles" class="hover:text-orange-500 font-bold block w-full py-2">Artigos</a></li>
+                        <li><a href="about.html" class="hover:text-orange-500 font-bold block w-full py-2">Sobre</a></li>
+                        <li><a href="contact.html" class="hover:text-orange-500 font-bold block w-full py-2">Contato</a></li>
                     </ul>
                 </nav>
             </div>
@@ -88,15 +91,18 @@
                 <!-- Texto -->
                 <div class="md:w-3/5 mt-8 md:mt-0">
                     <p class="mb-6 text-lg text-justify leading-relaxed">
-                        Sou Leo Barbosa, artista e instrutor de artes com mais de 20 anos de experiência. Meu objetivo é compartilhar
+                        Sou Leo Barbosa, artista e instrutor de artes com mais de 20 anos de experiência. Meu objetivo é
+                        compartilhar
                         conhecimento e ajudar artistas de todos os níveis a desenvolverem seu talento.
                     </p>
                     <p class="mb-6 text-lg text-justify leading-relaxed">
-                        Aqui você encontrará tutoriais, dicas e materiais exclusivos sobre técnicas de hiper-realismo, pintura a óleo,
+                        Aqui você encontrará tutoriais, dicas e materiais exclusivos sobre técnicas de hiper-realismo,
+                        pintura a óleo,
                         desenho e muito mais.
                     </p>
                     <p class="mb-6 text-lg text-justify leading-relaxed">
-                        Acredito que todo mundo pode aprender a desenhar e pintar, basta ter dedicação e o método correto. Vamos juntos
+                        Acredito que todo mundo pode aprender a desenhar e pintar, basta ter dedicação e o método
+                        correto. Vamos juntos
                         transformar sua paixão pela arte em resultados incríveis!
                     </p>
                 </div>
@@ -115,9 +121,10 @@
     <!-- Footer -->
     <footer class="bg-black text-white p-4 mx-auto fixed bottom-0 w-full z-50">
         <div class="container mx-auto text-center">
-            <p><br>
-                <img src="../images/logomarca/logo-black3-sbg.png" alt="Leo Barbosa Art Studio Logo" class="h-10 inline-block rounded-full">Leo Barbosa Art Studio.
-                Todos os direitos reservados &copy; 2026</p>
+            <p>
+               Leo <span class="text-orange-500">Barbosa</span> Art Studio.
+                Todos os direitos reservados &copy; 2026
+            </p>
         </div>
     </footer>
 

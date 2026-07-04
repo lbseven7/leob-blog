@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Escrevendo...</title>
+    <title>Leo Barbosa Art Studio</title>
 
     <meta name="theme-color" content="#000000">
 
@@ -131,8 +131,7 @@
     <header class="bg-black text-white p-6 shadow-md sticky top-0 z-50 transition-all">
         <div class="container mx-auto flex items-center justify-between">
             <div class="flex items-center space-x-3">
-                <a href="index.html"><img src="images/logomarca/logo-black3-sbg.png" alt="Leo Barbosa Art Studio Logo" class="h-10 rounded-full"></a>
-                <h1 class="text-2xl font-bold">Leo Barbosa Art Studio</h1>
+                <h1 class="text-2xl font-bold">Leo <span class="text-orange-500">Barbosa</span> Art Studio</h1>
             </div>
 
             <div class="flex items-center space-x-4">
@@ -147,11 +146,16 @@
 
                 <nav id="main-nav"
                     class="hidden md:block absolute left-0 right-0 top-full w-full bg-black/95 backdrop-blur-sm border-t border-white/10 p-6 md:static md:bg-transparent md:border-none md:p-0">
-                    <ul class="flex flex-col space-y-4 md:flex-row md:space-y-0 md:space-x-6 items-start md:items-center">
-                        <li><a href="index.html" class="hover:text-orange-500 font-bold block w-full py-2">Início</a></li>
-                        <li><a href="pages/biblioteca.html" class="hover:text-orange-500 font-bold block w-full py-2">Biblioteca</a></li>
-                        <li><a href="#featured-articles" class="hover:text-orange-500 font-bold block w-full py-2">Artigos</a></li>
-                        <li><a href="pages/about.html" class="hover:text-orange-500 font-bold block w-full py-2">Sobre</a></li>
+                    <ul
+                        class="flex flex-col space-y-4 md:flex-row md:space-y-0 md:space-x-6 items-start md:items-center">
+                        <li><a href="index.html" class="hover:text-orange-500 font-bold block w-full py-2">Início</a>
+                        </li>
+                        <li><a href="pages/biblioteca.html"
+                                class="hover:text-orange-500 font-bold block w-full py-2">Biblioteca</a></li>
+                        <li><a href="#featured-articles"
+                                class="hover:text-orange-500 font-bold block w-full py-2">Artigos</a></li>
+                        <li><a href="pages/about.html"
+                                class="hover:text-orange-500 font-bold block w-full py-2">Sobre</a></li>
                         <li id="menuItemAdmin" style="display: none !important;">
                             <a href="pages/admin.html" id="linkAdminHome"
                                 class="relative text-gray-500 hover:text-orange-500 py-2 transition-all duration-300"
@@ -178,7 +182,8 @@
             <!-- Conteúdo Sobreposto -->
             <div class="absolute inset-0 flex flex-col justify-center items-center text-center text-white px-4">
                 <p class="text-3xl md:text-4xl font-bold mb-4">Transformando vidas através da arte!</p>
-                <p class="text-lg md:text-xl text-gray-200 mb-6">Aprenda técnicas de hiper-realismo e desenvolva seu talento artístico</p>
+                <p class="text-lg md:text-xl text-gray-200 mb-6">Aprenda técnicas de hiper-realismo e desenvolva seu
+                    talento artístico</p>
                 <div class="h-1.5 w-24 bg-orange-500"></div>
             </div>
         </header>
@@ -218,7 +223,8 @@
                 <textarea id="comentario" placeholder="Escreva aqui..." required rows="4"
                     class="w-full border p-3 rounded-lg focus:ring-2 focus:ring-orange-500 outline-none"></textarea>
                 <button type="submit" id="btnEnviar"
-                    class="bg-black text-white px-6 py-3 rounded-lg hover:bg-orange-500 w-full font-bold uppercase transition min-h-[48px]">Enviar Comentário</button>
+                    class="bg-black text-white px-6 py-3 rounded-lg hover:bg-orange-500 w-full font-bold uppercase transition min-h-[48px]">Enviar
+                    Comentário</button>
             </form>
             <p id="msgStatus" class="text-sm mt-2 font-medium min-h-[20px]"></p>
         </section>
@@ -233,7 +239,7 @@
         // --- CONFIGURAÇÕES GLOBAIS ---
         const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxVuAC4UeWvSORncW4rj5bqquF2ySxMRzP3uwB5CCMIlCKp7yHrNJj3ARv7nrywy2e9/exec';
         const WEB_APP_URL_SISTEMA = 'https://script.google.com/macros/s/AKfycbwnnAaAFE0lhzil864Ir-SR7-UNmkFysmIgPiU9ZZypThK0GK2lAApcUpD9siCkl62Q/exec';
-        
+
         window.todosOsArtigos = [];
 
         // --- AUXILIARES E OBSERVERS ---
@@ -283,7 +289,7 @@
             const grid = document.getElementById('featuredGrid');
             if (!grid) return;
             grid.innerHTML = '';
-            
+
             lista.forEach(p => {
                 const card = document.createElement('div');
                 card.className = 'youtube-card bg-white rounded-xl shadow-md overflow-hidden flex flex-col h-full';
@@ -303,12 +309,12 @@
                     <div class="px-4 pb-4 mt-auto text-right text-xs font-bold text-gray-400 hover:text-orange-500 transition">
                         <a href="#comentar">Comentar</a>
                     </div>`;
-                
+
                 card.querySelector('.post-title').textContent = p.title;
                 const img = card.querySelector('.post-img');
                 img.onload = () => img.parentElement.classList.remove('skeleton');
                 img.onerror = () => img.src = 'images/loading.png';
-                
+
                 grid.appendChild(card);
                 observer.observe(card);
             });
@@ -545,7 +551,7 @@
             const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
             const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
             const bar = document.getElementById("progress-bar");
-            
+
             if (bar && height > 0) {
                 bar.style.width = (winScroll / height * 100) + "%";
             }

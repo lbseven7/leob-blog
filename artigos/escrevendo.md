@@ -16,7 +16,7 @@ Escrevendo...
   <a href="" target="_blank" class="relative group block">
     <img 
       src="" 
-      alt="Assistir O Canal Arilton Oliveira - Oficial" 
+      alt="imagem" 
       class="w-full h-auto grayscale group-hover:grayscale-0 transition duration-500"
     >
   </a>

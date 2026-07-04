@@ -78,12 +78,12 @@
     <div class="max-w-4xl mx-auto p-4 md:p-8">
         <div class="flex items-center justify-between mb-8 bg-black text-white p-6 rounded-xl shadow-lg">
             <div>
-                <h1 class="text-2xl font-bold italic">Essencialista</h1>
+                <h1 class="text-2xl font-bold italic">Leo Barbosa Art Studio</h1>
                 <p id="adminStatus" class="text-gray-400 text-sm transition-all duration-500 flex items-center">
                     Painel Administrativo
                 </p>
             </div>
-            <a href="index.html" class="text-sm bg-gray-800 hover:bg-gray-700 px-4 py-2 rounded-lg transition">Ver Site</a>
+            <a href="../index.html" class="text-sm bg-gray-800 hover:bg-gray-700 px-4 py-2 rounded-lg transition">Ver Site</a>
         </div>
 
         <div id="loginArea" class="bg-white p-6 rounded-xl shadow-md mb-8 text-center">
@@ -105,12 +105,12 @@
         <div id="adminBiblioteca" class="mt-12 hidden">
             <h2 class="text-xl font-bold mb-6 border-b-2 border-orange-500 inline-block">Gerenciar Biblioteca</h2>
             <div class="bg-white p-6 rounded-xl shadow-md mb-8">
-                <h3 class="font-bold mb-4 text-sm uppercase tracking-widest text-gray-400">Adicionar Novo Livro</h3>
+                <h3 class="font-bold mb-4 text-sm uppercase tracking-widest text-gray-400">Adicionar Novo Artigo ou Projeto</h3>
                 <form id="bookForm" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <input type="text" id="bookTitle" placeholder="Título do Livro" required class="border p-2 rounded outline-none focus:ring-2 focus:ring-orange-500">
+                    <input type="text" id="bookTitle" placeholder="Título" required class="border p-2 rounded outline-none focus:ring-2 focus:ring-orange-500">
                     <input type="text" id="bookCat" placeholder="Categoria" required class="border p-2 rounded outline-none focus:ring-2 focus:ring-orange-500">
-                    <input type="text" id="bookFile" placeholder="Arquivo (livro.pdf)" required class="border p-2 rounded outline-none focus:ring-2 focus:ring-orange-500">
-                    <input type="text" id="bookCover" placeholder="Capa (capa.png)" required class="border p-2 rounded outline-none focus:ring-2 focus:ring-orange-500">
+                    <input type="text" id="bookFile" placeholder="Arquivo (.pdf)" required class="border p-2 rounded outline-none focus:ring-2 focus:ring-orange-500">
+                    <input type="text" id="bookCover" placeholder="Capa (imagem)" required class="border p-2 rounded outline-none focus:ring-2 focus:ring-orange-500">
                     <textarea id="bookDesc" placeholder="Descrição curta" required class="border p-2 rounded outline-none focus:ring-2 focus:ring-orange-500 md:col-span-2"></textarea>
                     <button type="submit" class="bg-orange-600 text-white font-bold py-3 rounded hover:bg-black transition md:col-span-2 uppercase text-xs tracking-widest">Adicionar à Planilha</button>
                 </form>
@@ -141,7 +141,7 @@
                     <div id="card-preview">
                         <div class="absolute inset-0 bg-black"></div>
                         <div class="absolute top-0 left-0 right-0 h-[65%] flex items-center justify-center overflow-hidden">
-                            <img id="card-img" src="images/sem-bg-black.webp" class="w-full h-full object-cover">
+                            <img id="card-img" src="../images/sem-bg-black.webp" class="w-full h-full object-cover">
                             <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent"></div>
                         </div>
                         <div class="gradient-overlay"></div>
@@ -154,7 +154,7 @@
                                 <div id="qrcode" class="p-4 bg-white rounded-2xl shadow-xl"></div>
                                 <div class="text-left">
                                     <p class="text-3xl font-bold text-orange-500 mb-2">LEIA AGORA EM:</p>
-                                    <p id="card-url-display" class="text-4xl font-black italic opacity-80">essencialista.vercel.app</p>
+                                    <p id="card-url-display" class="text-4xl font-black italic opacity-80">leob-blog.vercel.app</p>
                                 </div>
                             </div>
                         </div>
@@ -377,7 +377,7 @@
             btn.disabled = true; btn.innerText = "ENVIANDO...";
             
             const payload = {
-                action: 'adicionarLivro',
+                action: 'adicionarPostigoProjeto',
                 pw: document.getElementById('senha').value,
                 titulo: document.getElementById('bookTitle').value,
                 descricao: document.getElementById('bookDesc').value,
@@ -389,7 +389,7 @@
             try {
                 await fetch(WEB_APP_URL, { method: 'POST', mode: 'no-cors', body: JSON.stringify(payload) });
                 status.className = "mt-3 text-green-600 font-bold";
-                status.innerText = "Livro salvo!";
+                status.innerText = "Salvo!";
                 this.reset();
             } catch (err) { status.innerText = "Erro."; }
             btn.disabled = false; btn.innerText = "ADICIONAR À PLANILHA";

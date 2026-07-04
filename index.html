@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escrevendo...</title>
+
+    <meta name="theme-color" content="#000000">
+
+    <link rel="icon"
+        href="data:;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAMklEQVR42mP8/5+hfgAJgHFQgeP8f4ahfgAJgHFQgeP8f4ahfgAJgHFQgeP8f4ahfgAJgH9f4f4AAW0AAAAASUVORK5CYII=">
+
+    <script>
+        window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+    </script>
+    <script defer src="/_vercel/speed-insights/script.js"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+    <style type="text/css">
+        :root {
+            --color-orange-500: #f97316;
+            --color-orange-600: #ea580c;
+        }
+    </style>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        #progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: transparent;
+            z-index: 9999;
+        }
+
+        #progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #f97316, #ea580c);
+            transition: width 0.1s;
+        }
+
+        header.scrolled {
+            background: rgba(0, 0, 0, 0.9) !important;
+            padding: 0.5rem 1rem !important;
+        }
+
+        .youtube-card {
+            transition: transform 0.3s ease;
+            opacity: 0;
+        }
+
+        .youtube-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+        }
+
+        @keyframes loading {
+            0% {
+                background-position: 200% 0;
+            }
+
+            100% {
+                background-position: -200% 0;
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        body.dark {
+            background-color: #121212;
+            color: #e5e7eb;
+        }
+
+        .dark .bg-white {
+            background-color: #1e1e1e !important;
+            color: #f3f4f6;
+        }
+
+        .dark .text-gray-900 {
+            color: #ffffff !important;
+        }
+
+        .dark .filter-btn:not(.bg-black) {
+            background-color: #333;
+            color: #ccc;
+        }
+
+        /* Ajuste para rolagem suave de filtros no mobile */
+        #filter-buttons::-webkit-scrollbar {
+            display: none;
+        }
+
+        #filter-buttons {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100 text-gray-800 font-sans">
+    <div id="progress-container">
+        <div id="progress-bar"></div>
+    </div>
+
+    <header class="bg-black text-white p-6 shadow-md sticky top-0 z-50 transition-all">
+        <div class="container mx-auto flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <a href="index.html"><img src="images/loading.png" alt="Leo Barbosa Art Studio Logo" class="h-10 rounded-full"></a>
+                <h1 class="text-2xl font-bold">Leo Barbosa Art Studio</h1>
+            </div>
+
+            <div class="flex items-center space-x-4">
+                <button id="darkModeBtn" aria-label="Alternar modo escuro"
+                    class="p-2 rounded-full hover:bg-white/10 min-w-[44px] min-h-[44px]">
+                    <i id="darkIcon" class="fas fa-moon text-xl"></i>
+                </button>
+                <button id="mobileMenuBtn" aria-label="Abrir menu"
+                    class="md:hidden p-2 min-w-[44px] min-h-[44px] transition-transform active:scale-90">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+
+                <nav id="main-nav"
+                    class="hidden md:block absolute left-0 right-0 top-full w-full bg-black/95 backdrop-blur-sm border-t border-white/10 p-6 md:static md:bg-transparent md:border-none md:p-0">
+                    <ul class="flex flex-col space-y-4 md:flex-row md:space-y-0 md:space-x-6 items-start md:items-center">
+                        <li><a href="index.html" class="hover:text-orange-500 font-bold block w-full py-2">Início</a></li>
+                        <li><a href="biblioteca.html" class="hover:text-orange-500 font-bold block w-full py-2">Biblioteca</a></li>
+                        <li><a href="#featured-articles" class="hover:text-orange-500 font-bold block w-full py-2">Artigos</a></li>
+                        <li><a href="about.html" class="hover:text-orange-500 font-bold block w-full py-2">Sobre</a></li>
+                        <li id="menuItemAdmin" style="display: none !important;">
+                            <a href="admin.html" id="linkAdminHome"
+                                class="relative text-gray-500 hover:text-orange-500 py-2 transition-all duration-300"
+                                aria-label="Painel Admin">
+                                <i class="fas fa-user-shield display-inline-block mr-2 md:mr-0"></i>
+                                <span class="md:hidden font-bold uppercase text-xs">Admin</span>
+                                <span id="notificacaoAdmin"
+                                    class="hidden absolute -top-1 -right-1 md:-right-2 w-2 h-2 bg-green-500 rounded-full shadow-[0_0_8px_rgba(34,197,94,0.8)] animate-pulse"></span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto mt-8 p-4">
+        <header class="text-center mb-16 animate-fade-in py-10">
+            <img src="images/loading.png" alt="Leo Barbosa" class="w-48 h-48 object-cover rounded-full mx-auto mb-8 border-4 border-orange-500">
+            <p class="text-3xl font-bold text-gray-800">Transformando vidas através da arte!</p>
+            <p class="text-lg text-gray-600 mt-4">Aprenda técnicas de hiper-realismo e desenvolva seu talento artístico</p>
+            <div class="h-1.5 w-24 bg-orange-600 mx-auto mt-8"></div>
+        </header>
+
+        <section id="featured-articles" class="mb-10">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 border-b-4 border-orange-500 pb-2">
+                <h3 class="text-3xl font-bold">Artigos Recentes</h3>
+                <div id="filter-buttons" class="flex gap-3 mt-4 md:mt-0 overflow-x-auto pb-2">
+                    <button onclick="filtrarArtigos('todos', this)"
+                        class="filter-btn bg-black text-white px-5 py-2 rounded-full text-sm font-bold whitespace-nowrap min-h-[40px]">Todos</button>
+                    <button onclick="filtrarArtigos('Técnicas', this)"
+                        class="filter-btn bg-gray-200 text-gray-800 px-5 py-2 rounded-full text-sm font-bold whitespace-nowrap min-h-[40px]">Técnicas</button>
+                    <button onclick="filtrarArtigos('Tutoriais', this)"
+                        class="filter-btn bg-gray-200 text-gray-800 px-5 py-2 rounded-full text-sm font-bold whitespace-nowrap min-h-[40px]">Tutoriais</button>
+                    <button onclick="filtrarArtigos('Dicas', this)"
+                        class="filter-btn bg-gray-200 text-gray-800 px-5 py-2 rounded-full text-sm font-bold whitespace-nowrap min-h-[40px]">Dicas</button>
+                    <button onclick="filtrarArtigos('Inspiração', this)"
+                        class="filter-btn bg-gray-200 text-gray-800 px-5 py-2 rounded-full text-sm font-bold whitespace-nowrap min-h-[40px]">Inspiração</button>
+                </div>
+            </div>
+
+            <div id="featuredGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <div class="skeleton h-72 rounded-xl"></div>
+                <div class="skeleton h-72 rounded-xl"></div>
+                <div class="skeleton h-72 rounded-xl"></div>
+                <div class="skeleton h-72 rounded-xl"></div>
+            </div>
+        </section>
+
+        <section id="comentar" class="max-w-2xl mx-auto bg-white p-8 rounded-xl shadow-lg mt-20">
+            <h3 class="text-2xl font-bold mb-6 text-center">Deixe o seu comentário</h3>
+            <form id="commentForm" class="space-y-4">
+                <input type="text" id="nome" placeholder="Seu nome" required
+                    class="w-full border p-3 rounded-lg focus:ring-2 focus:ring-orange-500 outline-none">
+                <input type="email" id="email" placeholder="Seu e-mail" required
+                    class="w-full border p-3 rounded-lg focus:ring-2 focus:ring-orange-500 outline-none">
+                <textarea id="comentario" placeholder="Escreva aqui..." required rows="4"
+                    class="w-full border p-3 rounded-lg focus:ring-2 focus:ring-orange-500 outline-none"></textarea>
+                <button type="submit" id="btnEnviar"
+                    class="bg-black text-white px-6 py-3 rounded-lg hover:bg-orange-500 w-full font-bold uppercase transition min-h-[48px]">Enviar Comentário</button>
+            </form>
+            <p id="msgStatus" class="text-sm mt-2 font-medium min-h-[20px]"></p>
+        </section>
+
+        <div id="listaComentarios" class="mt-10 max-w-2xl mx-auto mb-20 text-left">
+            <h3 class="text-xl font-bold mb-4 border-b-2 border-black">Comentários</h3>
+            <div id="loader" class="italic text-gray-500">Carregando comentários...</div>
+        </div>
+    </main>
+
+    <script>
+        // --- CONFIGURAÇÕES GLOBAIS ---
+        const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxVuAC4UeWvSORncW4rj5bqquF2ySxMRzP3uwB5CCMIlCKp7yHrNJj3ARv7nrywy2e9/exec';
+        const WEB_APP_URL_SISTEMA = 'https://script.google.com/macros/s/AKfycbwnnAaAFE0lhzil864Ir-SR7-UNmkFysmIgPiU9ZZypThK0GK2lAApcUpD9siCkl62Q/exec';
+        
+        window.todosOsArtigos = [];
+
+        // --- AUXILIARES E OBSERVERS ---
+        function escapeHTML(str) {
+            const p = document.createElement('p');
+            p.textContent = str || "";
+            return p.innerHTML;
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        // --- SISTEMA DE ARTIGOS ---
+        async function carregarArtigos() {
+            try {
+                const res = await fetch('posts/index.json');
+                if (!res.ok) throw new Error('Falha ao carregar artigos');
+
+                const dadosBrutos = await res.json();
+                window.todosOsArtigos = dadosBrutos;
+
+                window.todosOsArtigos.sort((a, b) => {
+                    const parseData = (item) => {
+                        const d = item.date || item.mtime;
+                        if (!d) return 0;
+                        if (typeof d === 'string' && d.length === 10) return new Date(d + 'T12:00:00').getTime();
+                        return new Date(d).getTime();
+                    };
+                    return parseData(b) - parseData(a);
+                });
+
+                console.log("Carga de artigos completa. Total:", window.todosOsArtigos.length);
+                renderizarGrid(window.todosOsArtigos);
+
+            } catch (e) {
+                console.error("Erro na carga de artigos:", e);
+            }
+        }
+
+        function renderizarGrid(lista) {
+            const grid = document.getElementById('featuredGrid');
+            if (!grid) return;
+            grid.innerHTML = '';
+            
+            lista.forEach(p => {
+                const card = document.createElement('div');
+                card.className = 'youtube-card bg-white rounded-xl shadow-md overflow-hidden flex flex-col h-full';
+                card.innerHTML = `
+                    <a href="${p.href}" class="block group">
+                        <div class="relative aspect-video skeleton bg-gray-200">
+                            <img src="images/loading.png" class="post-img w-full h-full object-cover transition duration-500 group-hover:scale-110" alt="${p.title} Preview">
+                        </div>
+                        <div class="p-4 flex-grow text-left">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-[10px] font-black text-orange-600 uppercase tracking-widest">${escapeHTML(p.category)}</span>
+                                <span class="text-xs text-gray-400"><i class="far fa-clock mr-1"></i>${escapeHTML(p.tempoLeitura || '3')} MIN</span>
+                            </div>
+                            <h4 class="post-title font-bold text-lg text-gray-900 leading-tight group-hover:text-orange-600"></h4>
+                        </div>
+                    </a>
+                    <div class="px-4 pb-4 mt-auto text-right text-xs font-bold text-gray-400 hover:text-orange-500 transition">
+                        <a href="#comentar">Comentar</a>
+                    </div>`;
+                
+                card.querySelector('.post-title').textContent = p.title;
+                const img = card.querySelector('.post-img');
+                img.onload = () => img.parentElement.classList.remove('skeleton');
+                img.onerror = () => img.src = 'images/loading.png';
+                
+                grid.appendChild(card);
+                observer.observe(card);
+            });
+        }
+
+        function filtrarArtigos(cat, btn) {
+            const base = window.todosOsArtigos;
+
+            if (!base || base.length === 0) {
+                console.warn("Base de dados ainda não sincronizada. Tentando novamente...");
+                carregarArtigos().then(() => filtrarArtigos(cat, btn));
+                return;
+            }
+
+            document.querySelectorAll('.filter-btn').forEach(b => {
+                b.classList.remove('bg-black', 'text-white');
+                b.classList.add('bg-gray-200', 'text-gray-800');
+            });
+
+            if (btn) {
+                btn.classList.replace('bg-gray-200', 'bg-black');
+                btn.classList.add('text-white');
+            }
+
+            const catAlvo = cat.toLowerCase().trim();
+            document.getElementById('featuredGrid').innerHTML = '';
+
+            const filtrados = catAlvo === 'todos'
+                ? base
+                : base.filter(p => (p.category || "").toLowerCase().trim() === catAlvo);
+
+            renderizarGrid(filtrados);
+        }
+
+        // --- SISTEMA DE COMENTÁRIOS ---
+        async function carregarComentarios() {
+            const container = document.getElementById('listaComentarios');
+            if (!container) return;
+
+            try {
+                console.log("Buscando comentários para renderizar...");
+                // Puxa as informações da URL principal do sistema centralizado
+                const res = await fetch(`${WEB_APP_URL_SISTEMA}?artigoId=home`);
+                const dados = await res.json();
+
+                container.innerHTML = '';
+
+                const h3 = document.createElement('h3');
+                h3.className = "text-xl font-bold mb-4 border-b-2 border-black dark:text-white dark:border-white";
+                h3.textContent = "Comentários";
+                container.appendChild(h3);
+
+                if (!Array.isArray(dados) || dados.length === 0) {
+                    const p = document.createElement('p');
+                    p.className = "italic text-gray-500";
+                    p.textContent = "Nenhum comentário aprovado ainda.";
+                    container.appendChild(p);
+                    return;
+                }
+
+                dados.forEach(c => {
+                    const div = document.createElement('div');
+                    div.className = 'bg-white p-4 rounded-lg shadow border-l-4 border-orange-500 mb-4 dark:bg-gray-800 animate-fade-in block';
+                    div.innerHTML = `
+                        <p class="font-bold text-gray-900 dark:text-white" style="display:block !important;">${escapeHTML(c.nome)}</p>
+                        <p class="text-sm text-gray-700 dark:text-gray-300 mt-1" style="display:block !important;">${escapeHTML(c.comentario)}</p>
+                    `;
+                    container.appendChild(div);
+                });
+
+                console.log("Renderização de comentários finalizada no DOM.");
+
+            } catch (e) {
+                console.error("Erro ao renderizar comentários:", e);
+                container.innerHTML = '<p class="text-red-500">Erro ao carregar comentários.</p>';
+            }
+        }
+
+        document.getElementById("commentForm").onsubmit = async function (e) {
+            e.preventDefault();
+            const btn = document.getElementById("btnEnviar");
+            const status = document.getElementById("msgStatus");
+
+            const nomeValue = document.getElementById("nome").value.trim();
+            const emailValue = document.getElementById("email").value.trim();
+            const comentarioValue = document.getElementById("comentario").value.trim();
+
+            if (!/^[a-zA-ZÀ-ÿ\s]{3,}$/.test(nomeValue)) {
+                status.className = "mt-3 text-center font-bold text-red-600 dark:text-red-400 animate-bounce";
+                status.innerText = "ERRO: Insira um nome válido (mínimo 3 letras).";
+                document.getElementById("nome").focus();
+                return false;
+            }
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.(com|net|org|edu|gov|br|io|me|info|site|online|xyz|app|tech|dev|blog)(\.[a-z]{2})?$/i;
+            const dominiosBanidos = ['mailinator.com', 'yopmail.com', '10minutemail.com', 'tempmail.com', 'guerrillamail.com', 'sharklasers.com', 'dispostable.com', 'getnada.com'];
+            const dominioEmail = emailValue.split('@')[1]?.toLowerCase();
+
+            if (!emailRegex.test(emailValue) || dominiosBanidos.includes(dominioEmail)) {
+                status.className = "mt-3 text-center font-bold text-red-600 dark:text-red-400 animate-bounce";
+                status.innerText = dominiosBanidos.includes(dominioEmail)
+                    ? "ERRO: E-mails temporários não são permitidos."
+                    : "ERRO: Use um e-mail com extensão válida (ex: .com ou .com.br)";
+                document.getElementById("email").focus();
+                return false;
+            }
+
+            const temLetras = /[a-zA-ZÀ-ÿ]/.test(comentarioValue);
+            const muitasRepeticoes = /(.)\1{4,}/.test(comentarioValue);
+            const excessoSimbolos = (comentarioValue.match(/[^a-zA-ZÀ-ÿ0-9\s]/g) || []).length > comentarioValue.length * 0.4;
+
+            if (comentarioValue.length < 10 || !temLetras || muitasRepeticoes || excessoSimbolos) {
+                status.className = "mt-3 text-center font-bold text-red-600 dark:text-red-400 animate-bounce";
+                status.innerText = "ERRO: O comentário parece inválido ou contém muitos símbolos.";
+                document.getElementById("comentario").focus();
+                return false;
+            }
+
+            status.innerText = "Enviando seu comentário...";
+            status.className = "mt-3 text-center text-sm text-gray-500 font-medium";
+            btn.disabled = true;
+            btn.innerText = "Enviando...";
+
+            try {
+                const payload = {
+                    artigoId: "home",
+                    nome: nomeValue,
+                    email: emailValue,
+                    comentario: comentarioValue
+                };
+
+                // Envia os novos comentários via POST para a planilha de moderação do sistema
+                await fetch(WEB_APP_URL_SISTEMA, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    cache: 'no-cache',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                status.className = "mt-3 text-center font-semibold text-green-600";
+                status.innerText = "Enviado com sucesso! Aparecerá após a moderação.";
+
+                this.reset();
+
+                setTimeout(() => {
+                    status.innerText = "";
+                    status.className = "";
+                }, 5000);
+
+            } catch (err) {
+                console.error(err);
+                status.className = "mt-3 text-center font-semibold text-red-600";
+                status.innerText = "Erro ao conectar com o servidor.";
+            } finally {
+                btn.disabled = false;
+                btn.innerText = "Enviar Comentário";
+            }
+        };
+
+        // --- ADMIN & SISTEMA DE NOTIFICAÇÃO ---
+        async function verificarNotificacoesAtivas() {
+            const alertaPonto = document.getElementById('notificacaoAdmin');
+            const linkAdminIcone = document.getElementById('linkAdminHome');
+            if (!alertaPonto) return;
+
+            try {
+                const resposta = await fetch(`${WEB_APP_URL_SISTEMA}?mode=checkPendencias&_t=${Date.now()}`);
+                const resultado = await resposta.json();
+
+                if (resultado && resultado.pendente === true) {
+                    alertaPonto.classList.remove('hidden');
+                    if (linkAdminIcone) {
+                        linkAdminIcone.classList.replace('text-gray-500', 'text-green-500');
+                    }
+                    console.log("Sistema: Comentários pendentes encontrados.");
+                }
+            } catch (erro) {
+                console.warn("Aviso: Notificações não puderam ser carregadas agora.");
+            }
+        }
+
+        // --- INTERFACE (MENU MOBILE & DARK MODE) ---
+        function configurarInterface() {
+            const mainNav = document.getElementById('main-nav');
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const btnDark = document.getElementById('darkModeBtn');
+            const darkIcon = document.getElementById('darkIcon');
+
+            // Lógica Unificada do Menu Mobile
+            if (mobileMenuBtn && mainNav) {
+                mobileMenuBtn.onclick = (e) => {
+                    e.stopPropagation();
+                    mainNav.classList.toggle('hidden');
+                };
+
+                mainNav.querySelectorAll('a').forEach(link => {
+                    link.onclick = () => mainNav.classList.add('hidden');
+                });
+
+                document.addEventListener('click', (e) => {
+                    if (!mainNav.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+                        mainNav.classList.add('hidden');
+                    }
+                });
+            }
+
+            // Lógica Unificada do Dark Mode
+            if (btnDark && darkIcon) {
+                btnDark.onclick = () => {
+                    const isDark = document.body.classList.toggle('dark');
+                    darkIcon.classList.replace(isDark ? 'fa-moon' : 'fa-sun', isDark ? 'fa-sun' : 'fa-moon');
+                    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+                };
+
+                if (localStorage.getItem('theme') === 'dark') {
+                    document.body.classList.add('dark');
+                    darkIcon.classList.replace('fa-moon', 'fa-sun');
+                }
+            }
+        }
+
+        // --- INICIALIZAÇÃO ÚNICA (LOAD) ---
+        window.addEventListener('load', async () => {
+            console.log("Página carregada completamente. Inicializando...");
+            configurarInterface();
+            verificarNotificacoesAtivas();
+            await carregarComentarios();
+            await carregarArtigos();
+        });
+
+        // Evento de Scroll Unificado (Header Fixo + Barra de Progresso)
+        window.onscroll = () => {
+            const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const bar = document.getElementById("progress-bar");
+            
+            if (bar && height > 0) {
+                bar.style.width = (winScroll / height * 100) + "%";
+            }
+            document.querySelector('header')?.classList.toggle('scrolled', window.scrollY > 50);
+        };
+
+        // Verificação Imediata da Proteção do Menu Admin
+        (function () {
+            if (localStorage.getItem("modo_admin") === "true") {
+                const checkExist = setInterval(function () {
+                    const menuItem = document.getElementById("menuItemAdmin");
+                    if (menuItem) {
+                        menuItem.style.setProperty('display', 'block', 'important');
+                        clearInterval(checkExist);
+                    }
+                }, 100);
+            }
+        })();
+    </script>
+</body>
+
+</html>
